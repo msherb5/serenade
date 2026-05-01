@@ -1,0 +1,42 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(Get-ChildItem -Path \"c:\\\\Apps\\\\MikeysApps\\\\ws-serenade\\\\serenade\" -Force)",
+      "Bash(Select-Object -Property Name, PSIsContainer)",
+      "Bash(pnpm --version)",
+      "PowerShell(node --version)",
+      "PowerShell(npm --version)",
+      "PowerShell(Get-Command nvm -ErrorAction SilentlyContinue)",
+      "PowerShell(Get-Command fnm -ErrorAction SilentlyContinue)",
+      "PowerShell(Get-Command volta -ErrorAction SilentlyContinue)",
+      "PowerShell(Copy-Item apps/api/.env.example apps/api/.env)",
+      "PowerShell(Copy-Item apps/mobile/.env.example apps/mobile/.env)",
+      "PowerShell(fnm env --use-on-cd | Out-String | Invoke-Expression)",
+      "PowerShell(winget --version)",
+      "PowerShell(pnpm --filter @serenade/api db:generate 2>&1)",
+      "PowerShell(pnpm --filter @serenade/api add @fastify/cors@^10.0.0 @fastify/jwt@^9.0.0 2>&1)",
+      "PowerShell(pnpm --filter @serenade/api add fastify-plugin 2>&1)",
+      "PowerShell(Invoke-RestMethod http://localhost:3000/health)",
+      "PowerShell(New-Item -ItemType Directory -Path \"apps/mobile/assets\" -Force)",
+      "PowerShell(pnpm --filter @serenade/mobile add react-native-reanimated@~3.16.0 2>&1)",
+      "PowerShell(tail -5)",
+      "PowerShell(pnpm install 2>&1)",
+      "PowerShell(pnpm add -w -D tsx 2>&1)",
+      "PowerShell(pnpm --filter @serenade/api remove tsx 2>&1)",
+      "PowerShell(pnpm --filter @serenade/api dev 2>&1)",
+      "PowerShell(pnpm --filter @serenade/mobile start 2>&1)",
+      "PowerShell(pnpm --filter @serenade/mobile add expo@~54.0.0 2>&1)",
+      "PowerShell(pnpm --filter @serenade/mobile add expo@~54.0.0 --ignore-scripts 2>&1)",
+      "Bash(pnpm install *)",
+      "PowerShell(cd \"c:\\\\Apps\\\\MikeysApps\\\\ws-serenade\\\\serenade\\\\apps\\\\mobile\"; Start-Process -NoNewWindow -FilePath \"node\" -ArgumentList \"..\\\\..\\\\node_modules\\\\expo\\\\bin\\\\cli\", \"start\" -RedirectStandardOutput \"$env:TEMP\\\\expo-start.log\" -RedirectStandardError \"$env:TEMP\\\\expo-start-err.log\"; Write-Host \"Expo server started\"; Start-Sleep -Seconds 8; Get-Content \"$env:TEMP\\\\expo-start.log\" -ErrorAction SilentlyContinue; Get-Content \"$env:TEMP\\\\expo-start-err.log\" -ErrorAction SilentlyContinue)",
+      "PowerShell($proc = Get-NetTCPConnection -LocalPort 8081 -ErrorAction SilentlyContinue | Select-Object -ExpandProperty OwningProcess; if \\($proc\\) { Stop-Process -Id $proc -Force; Write-Host \"Killed PID $proc on port 8081\" } else { Write-Host \"Port 8081 is free\" })",
+      "PowerShell(cd \"c:\\\\Apps\\\\MikeysApps\\\\ws-serenade\\\\serenade\\\\apps\\\\mobile\"; Start-Process -NoNewWindow -FilePath \"node\" -ArgumentList \"..\\\\..\\\\node_modules\\\\expo\\\\bin\\\\cli\", \"start\" -RedirectStandardOutput \"$env:TEMP\\\\expo-start.log\" -RedirectStandardError \"$env:TEMP\\\\expo-start-err.log\"; Write-Host \"Expo server started, waiting for Metro to boot...\"; Start-Sleep -Seconds 12; Get-Content \"$env:TEMP\\\\expo-start.log\" -ErrorAction SilentlyContinue; Get-Content \"$env:TEMP\\\\expo-start-err.log\" -ErrorAction SilentlyContinue)",
+      "PowerShell(Start-Sleep -Seconds 15; Get-Content \"$env:TEMP\\\\expo-start.log\" -ErrorAction SilentlyContinue; Get-Content \"$env:TEMP\\\\expo-start-err.log\" -ErrorAction SilentlyContinue)",
+      "PowerShell(Get-Content \"$env:TEMP\\\\expo-start-err.log\" -ErrorAction SilentlyContinue | Select-Object -Last 30)",
+      "PowerShell(Get-ChildItem -Recurse \"c:\\\\Apps\\\\MikeysApps\\\\ws-serenade\\\\serenade\\\\apps\\\\mobile\" -Exclude node_modules | Where-Object { !$_.PSIsContainer } | Select-Object -ExpandProperty FullName)",
+      "PowerShell(Start-Sleep -Seconds 5; Get-Content \"$env:TEMP\\\\expo-start.log\" -ErrorAction SilentlyContinue; Get-Content \"$env:TEMP\\\\expo-start-err.log\" -ErrorAction SilentlyContinue | Select-Object -Last 20)",
+      "PowerShell(New-NetFirewallRule -DisplayName \"Expo Metro\" -Direction Inbound -Protocol TCP -LocalPort 8081 -Action Allow)",
+      "PowerShell($proc = Get-NetTCPConnection -LocalPort 8081 -ErrorAction SilentlyContinue | Select-Object -ExpandProperty OwningProcess; if \\($proc\\) { Stop-Process -Id $proc -Force; Write-Host \"Killed PID $proc\" } else { Write-Host \"Port 8081 already free\" })"
+    ]
+  }
+}
